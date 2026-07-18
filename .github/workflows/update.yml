@@ -44,21 +44,13 @@ jobs:
         id: desktop
         run: |
           set -euo pipefail
-          GCS_API="https://storage.googleapis.com/storage/v1/b/antigravity-public/o"
-
-          LATEST=$(curl -fsSL "$GCS_API?prefix=antigravity-hub%2F&delimiter=%2F" | \
-            jq -r '.prefixes[]' | python3 -c "
-          import sys, re
-          lines = [l.strip().rstrip('/') for l in sys.stdin if l.strip()]
-          candidates = []
-          for line in lines:
-              m = re.match(r'antigravity-hub/(\d+)\.(\d+)\.(\d+)-\d+$', line)
-              if m:
-                  v = (int(m.group(1)), int(m.group(2)), int(m.group(3)))
-                  candidates.append((v, line))
-          if candidates:
-              print(max(candidates, key=lambda x: x[0])[1])
-          ")
+          # The GCS bucket no longer allows anonymous listing (storage.objects.list
+          # returns 401), so discover the latest release via the same releases API
+          # the antigravity.google download page itself calls.
+          RELEASES=$(curl -fsSL "https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/releases")
+          LATEST_VERSION=$(echo "$RELEASES" | jq -r '.[0].version')
+          LATEST_EXEC=$(echo "$RELEASES" | jq -r '.[0].execution_id' | tr -d '/')
+          LATEST="antigravity-hub/${LATEST_VERSION}-${LATEST_EXEC}"
 
           BASE="https://storage.googleapis.com/antigravity-public"
           M_X64=$(curl -fsSL "$BASE/$LATEST/linux-x64/manifest.json")
