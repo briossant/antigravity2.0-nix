@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/briossant/antigravity2.0-nix/actions/workflows/ci.yml/badge.svg)](https://github.com/briossant/antigravity2.0-nix/actions/workflows/ci.yml)
 [![Auto-update](https://github.com/briossant/antigravity2.0-nix/actions/workflows/update.yml/badge.svg)](https://github.com/briossant/antigravity2.0-nix/actions/workflows/update.yml)
-![CLI version](https://img.shields.io/badge/agy-1.1.4-blue)
+![CLI version](https://img.shields.io/badge/agy-1.1.5-blue)
 ![Desktop version](https://img.shields.io/badge/antigravity-2.3.1-blue)
 ![License](https://img.shields.io/github/license/briossant/antigravity2.0-nix)
 
